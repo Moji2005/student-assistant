@@ -1,0 +1,20 @@
+/* کپسول دانشگاه/رشته: همیشه تک‌خطی، در ردیف خودش زیر عنوان (هم‌تراز با متن)، با دکمهٔ «تغییر» داخلش */
+.header-sel-row{ max-width:720px; margin:-3px auto 11px; padding-inline-start:55px; display:flex; }
+.header-selection{
+  margin-top:0; max-width:100%; flex-wrap:nowrap; white-space:nowrap;
+  padding:2px 9px 2px 3px;
+}
+.header-selection .hs-text{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.hs-change{
+  display:inline-flex; align-items:center; gap:4px; flex-shrink:0;
+  margin-inline-start:5px; padding:1px 8px; border:none; border-radius:999px;
+  background:rgba(255,255,255,.12); color:#fff; cursor:pointer;
+  font:inherit; font-size:10px; font-weight:800; line-height:1.6;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .2s cubic-bezier(.22,1,.36,1), transform .18s cubic-bezier(.22,1,.36,1);
+}
+.hs-change svg{ flex-shrink:0; }
+@media (hover:hover) and (pointer:fine){ .hs-change:hover{ background:var(--accent); } }
+.hs-change:active{ transform:scale(.94); }
+.hs-change:focus-visible{ outline:2px solid #8ee6d6; outline-offset:2px; }
+@media (max-width:359px){ .header-sel-row{ padding-inline-start:47px; } }

@@ -1,0 +1,8 @@
+/* هدر هم‌عرض محتوای اصلی (۷۲۰px) و آیکون‌های جمع‌وجورتر روی گوشی‌های خیلی کوچک */
+header.top .brand-row, header.top nav.tabs{ max-width:720px; margin-left:auto; margin-right:auto; }
+@media (max-width:359px){
+  header.top .brand-row{ gap:10px; }
+  .header-actions{ gap:5px; }
+  .header-actions .header-icon-btn, .header-actions .theme-toggle{ width:28px; height:28px; border-radius:10px; }
+  .header-actions .header-icon-btn svg, .header-actions .theme-toggle svg{ width:16px; height:16px; }
+}

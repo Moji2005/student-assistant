@@ -1,0 +1,8 @@
+/* نوار پایین: ارتفاع جعبهٔ آیکون ثابت و چیدمان از بالا، تا برچسب همهٔ گزینه‌ها (مثل «اساتید») دقیقاً هم‌تراز باشد
+   و به شکل/فونت ایموجی بستگی نداشته باشد */
+.bottom-nav button{ justify-content:flex-start; line-height:1.3; }
+.bottom-nav button .bn-icon{
+  display:flex; align-items:center; justify-content:center;
+  height:22px; width:100%; line-height:1; flex-shrink:0;
+}
+@media (max-width:360px){ .bottom-nav button .bn-icon{ height:20px; } }

@@ -1,0 +1,4 @@
+/* دکمه‌های بالا-چپ هدر: کوچک‌تر و چسبیده به گوشهٔ بالا-چپ */
+.brand-row .header-actions{ align-self:flex-start; gap:5px; }
+.header-actions .header-icon-btn, .header-actions .theme-toggle{ width:26px; height:26px; border-radius:8px; }
+.header-actions .header-icon-btn svg, .header-actions .theme-toggle svg{ width:14px; height:14px; }

@@ -1,0 +1,128 @@
+/* ===== کد اشتراک برنامه + برنامهٔ دوستان ===== */
+.friends-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:14px; margin-bottom:16px;
+}
+.friends-head h3{ margin:0 0 4px; font-size:14px; font-weight:800; color:var(--ink); }
+.friends-head p{ margin:0 0 12px; font-size:12px; color:var(--muted); line-height:1.9; }
+.friends-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+.friends-empty{ margin-top:12px; font-size:12px; color:var(--muted); line-height:1.9; }
+#friendsList:not(:empty){ margin-top:12px; display:flex; flex-direction:column; gap:8px; }
+.friend-row{
+  display:flex; align-items:center; gap:10px; padding:9px 11px;
+  border:1px solid var(--border); border-radius:12px; background:var(--bg);
+  transition:opacity .2s ease;
+}
+.friend-row.off{ opacity:.55; }
+.friend-row.stale .fr-meta{ color:var(--amber); }
+.fr-dot, .friend-dot{ width:10px; height:10px; border-radius:50%; background:var(--fc); flex-shrink:0; }
+.fr-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.fr-name{ font-weight:800; font-size:13px; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fr-meta{ font-size:11.5px; color:var(--muted); }
+.fr-btn{
+  width:32px; height:32px; padding:0; flex-shrink:0; border-radius:10px;
+  border:1px solid var(--border); background:var(--surface); color:var(--muted); cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent;
+  transition:transform .18s cubic-bezier(.22,1,.36,1), color .2s ease;
+}
+.fr-btn svg{ width:15px; height:15px; }
+.fr-btn:active{ transform:scale(.9); }
+.fr-btn[data-fr-del]:hover{ color:var(--danger); }
+
+/* کلاس‌های دوستان داخل لیست روزها */
+.friend-card{ border-inline-start:4px solid var(--fc); }
+.friend-card .class-time-col{ border-inline-end-color:color-mix(in srgb, var(--fc) 35%, transparent); }
+.friend-tag{ display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:11.5px; font-weight:800; color:var(--fc); margin-bottom:3px; }
+.friend-dot{ width:8px; height:8px; }
+.friend-shared{
+  font-weight:700; font-size:10.5px; color:var(--muted); background:var(--accent-soft);
+  padding:1px 8px; border-radius:999px;
+}
+
+/* پنجره‌ها */
+.sh-card{ max-width:380px; text-align:right; max-height:88vh; overflow-y:auto; }
+.sh-title{ margin:0 0 4px; font-size:16px; font-weight:800; color:var(--ink); }
+.sh-sub{ margin:0 0 14px !important; font-size:12px !important; color:var(--muted) !important; }
+.sh-label{ display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin:0 2px 6px; }
+.sh-input{
+  width:100%; box-sizing:border-box; padding:11px 12px; border-radius:12px;
+  border:1px solid var(--border); background:var(--bg); color:var(--ink);
+  font:inherit; font-size:14px; outline:none;
+}
+.sh-input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.sh-textarea{ resize:none; line-height:1.7; font-size:13.5px; }
+.sh-row{ display:flex; gap:8px; align-items:stretch; }
+.sh-row .sh-input{ flex:1; min-width:0; }
+.sh-paste{
+  flex-shrink:0; padding:0 12px; border-radius:12px; border:1px solid var(--border);
+  background:var(--surface); color:var(--accent); font:inherit; font-size:12px; font-weight:800; cursor:pointer;
+}
+.sh-code{
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 12px;
+  margin:12px 0; padding:16px 10px; border-radius:14px; background:var(--bg);
+  border:1.5px dashed color-mix(in srgb, var(--accent) 45%, var(--border)); user-select:all; -webkit-user-select:all;
+}
+.sh-code-name{ font-weight:800; font-size:15px; color:var(--ink); }
+.sh-code-pay{
+  direction:ltr; unicode-bidi:isolate; word-break:break-all; text-align:center;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:800;
+  font-size:17px; letter-spacing:.1em; color:var(--accent);
+}
+.sh-code-empty{ font-size:12px; color:var(--muted); }
+.sh-actions{ margin-top:4px; }
+.sh-primary{ background:var(--accent); color:#fff; }
+.sh-primary:disabled{ opacity:.45; cursor:not-allowed; }
+.sh-ghost{ background:var(--surface-2, var(--bg)); color:var(--ink); border:1px solid var(--border); }
+.sh-close{
+  display:block; width:100%; margin-top:8px; padding:9px; border:none; background:none;
+  color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer;
+}
+.sh-hint{ margin:10px 0 0 !important; font-size:11.5px !important; color:var(--muted) !important; line-height:1.9 !important; }
+.sh-confirm{ text-align:center; }
+.sh-preview{ margin:10px 0 4px; }
+.sh-err{ padding:10px 12px; border-radius:12px; background:color-mix(in srgb, var(--danger) 10%, var(--surface)); color:var(--danger); font-size:12.5px; line-height:1.9; }
+.sh-ok{ font-size:12.5px; font-weight:800; color:var(--accent); margin-bottom:6px; }
+.sh-courses{ list-style:none; margin:0 0 6px; padding:0; max-height:150px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; }
+.sh-courses li{ display:flex; justify-content:space-between; gap:10px; padding:7px 11px; font-size:12px; color:var(--ink); border-bottom:1px solid var(--border); }
+.sh-courses li:last-child{ border-bottom:none; }
+.sh-courses em{ font-style:normal; color:var(--muted); font-size:11px; flex-shrink:0; }
+.sh-namerow{ margin-top:10px; }
+.sh-namerow[hidden]{ display:none; }
+.sh-card .sh-focus-fix{ outline:none; }
+
+/* ===== جدول هفتگی مشترک ===== */
+.friends-week{ margin-top:14px; padding-top:12px; border-top:1px solid var(--border); }
+.friends-week[hidden], .fw-canvas[hidden], .fw-empty[hidden]{ display:none; }
+.fw-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.fw-head h4{ margin:0; font-size:13px; font-weight:800; color:var(--ink); }
+.fw-sub{ font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fw-canvas{
+  display:block; width:100%; height:auto; aspect-ratio:16/9; cursor:zoom-in;
+  border:1px solid var(--border); border-radius:10px; background:#fff;
+}
+.fw-empty{ padding:16px 10px; font-size:12px; color:var(--muted); line-height:1.9; text-align:center; }
+.fw-actions{ margin-top:10px; }
+.export-btn:disabled{ opacity:.5; cursor:not-allowed; }
+.fw-zoom-btn{
+  display:block; width:100%; margin-top:8px; padding:8px; border:none; background:none;
+  color:var(--accent); font:inherit; font-size:12px; font-weight:800; cursor:pointer;
+}
+.fw-zoom-btn:disabled{ opacity:.5; cursor:not-allowed; }
+.sh-card.fw-card{ max-width:min(96vw, 1000px); }
+.fw-zoom{
+  overflow:auto; max-height:62vh; border:1px solid var(--border); border-radius:10px;
+  background:#fff; margin-bottom:12px; -webkit-overflow-scrolling:touch;
+}
+.fw-zoom img{ display:block; width:960px; max-width:none; height:auto; }
+.friend-row.me-row .fr-name{ color:var(--accent); }
+
+/* خروجی PDF جدول هفتگی: همیشه یک صفحه، افقی */
+@media print{
+  @page ps-week{ size:A4 landscape; margin:8mm; }
+  html, body.printing-week, body.printing-week #printSheet{ background:#fff !important; }
+  body.printing-week #printSheet{ break-after:avoid; }
+  body.printing-week #printSheet .ps-week{ page:ps-week; break-inside:avoid; }
+  body.printing-week #printSheet .ps-week img{
+    display:block; width:100%; height:auto; max-height:190mm; object-fit:contain; margin:0 auto;
+  }
+}

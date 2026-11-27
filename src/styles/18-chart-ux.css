@@ -1,0 +1,71 @@
+/* ===== چارت رسمی: جستجو، باز/بستن همه، میان‌بر نقشهٔ پیش‌نیاز ===== */
+.chart-toolbar{ margin-bottom:12px; }
+.chart-toolbar .search-box{ margin-bottom:8px; }
+.chart-toolbar .search-box input{ padding-left:42px; }
+.chart-toolbar .search-box input::-webkit-search-cancel-button,
+.chart-toolbar .search-box input::-webkit-search-decoration{ -webkit-appearance:none; appearance:none; display:none; }
+.chart-search-clear{
+  position:absolute; left:10px; top:50%; transform:translateY(-50%);
+  width:26px; height:26px; padding:0; border:none; border-radius:50%;
+  background:var(--bg); color:var(--muted); cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.chart-search-clear[hidden]{ display:none; }
+.chart-search-clear:active{ transform:translateY(-50%) scale(.9); }
+.chart-search-clear svg{ position:static; transform:none; width:12px; height:12px; color:inherit; }
+
+.chart-tool-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px; }
+.chart-count{ font-size:11.5px; font-weight:700; color:var(--muted); }
+.chart-toggle-all{
+  font-family:inherit; font-size:11.5px; font-weight:800; line-height:1.4;
+  color:var(--accent); background:var(--accent-soft);
+  border:none; border-radius:999px; padding:6px 13px; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .18s cubic-bezier(.22,1,.36,1), background-color .2s ease;
+}
+.chart-toggle-all:active{ transform:scale(.94); }
+.chart-toggle-all[hidden]{ display:none; }
+
+.cc-hide{ display:none !important; }
+.chart-empty{
+  text-align:center; padding:28px 12px; color:var(--muted);
+  font-size:13px; font-weight:600; line-height:1.9;
+}
+.chart-empty[hidden]{ display:none; }
+
+/* دکمهٔ «نقشهٔ پیش‌نیاز» کنار تعداد واحد هر درس */
+.ccr-tail{ display:flex; align-items:center; gap:6px; flex-shrink:0; }
+.ccr-map{
+  flex-shrink:0; width:26px; height:26px; padding:0; border-radius:8px;
+  border:1px solid var(--border); background:var(--bg); color:var(--muted);
+  display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:color .2s ease, border-color .2s ease, background-color .2s ease, transform .18s cubic-bezier(.22,1,.36,1);
+}
+.ccr-map svg{ width:14px; height:14px; }
+.ccr-map:active{ transform:scale(.9); }
+@media (hover:hover) and (pointer:fine){
+  .ccr-map:hover{ color:var(--accent); border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); background:var(--accent-soft); }
+}
+
+/* دسترسی‌پذیری: سرتیتر کارت‌ها با کیبورد هم قابل باز/بسته شدن است */
+.chart-term-head:focus-visible, .chart-table-head:focus-visible, .chart-rules-head:focus-visible,
+.chart-toggle-all:focus-visible, .ccr-map:focus-visible, .chart-search-clear:focus-visible{
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+
+/* توضیح منبع چارت: جمع‌وجور و قابل باز شدن */
+.chart-note.cn-ready{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding-top:10px; padding-bottom:10px; }
+.chart-note.cn-ready .cn-first{ flex:1 1 150px; min-width:0; }
+.chart-note.cn-ready .cn-more{ flex:0 0 100%; display:none; padding-top:2px; }
+.chart-note.cn-ready.cn-open .cn-more{ display:block; animation:chartPanelIn .3s cubic-bezier(.22,1,.36,1); }
+.cn-toggle{
+  display:inline-flex; align-items:center; gap:5px; flex-shrink:0;
+  font-family:inherit; font-size:11.5px; font-weight:800; line-height:1.4;
+  color:var(--accent); background:var(--surface); border:1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-radius:999px; padding:4px 11px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.cn-toggle svg{ transition:transform .25s cubic-bezier(.22,1,.36,1); }
+.chart-note.cn-open .cn-toggle svg{ transform:rotate(180deg); }
+.cn-toggle:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }

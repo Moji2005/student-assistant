@@ -1,0 +1,10 @@
+/* لوگوی ربات: مشکیِ تصویر به شفافیت تبدیل شده (معادل blend-mode: screen) و روی هر زمینه‌ی تیره می‌نشیند */
+.brand-id #headerRobot{
+  width:46px; height:46px; border-radius:0; object-fit:contain; box-shadow:none;
+  filter:drop-shadow(0 0 10px rgba(46,230,208,.28));
+  animation:hdBotFloat 4.5s ease-in-out infinite;
+  -webkit-user-drag:none; user-select:none;
+}
+@keyframes hdBotFloat{ 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-2px) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce){ .brand-id #headerRobot{ animation:none; } }
+@media (max-width:359px){ .brand-id #headerRobot{ width:38px; height:38px; } }

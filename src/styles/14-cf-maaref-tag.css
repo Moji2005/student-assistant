@@ -1,0 +1,6 @@
+.cf-maaref-tag{
+  display:inline-block; margin-inline-start:7px; padding:1px 8px; border-radius:99px;
+  font-size:10.5px; font-weight:800; vertical-align:middle;
+  color:var(--accent); background:var(--accent-soft);
+  border:1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+}

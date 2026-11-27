@@ -1,0 +1,6 @@
+/* تصویر کامل و بدون برش؛ مشکیِ تصویر مثل حالت screen به شفافیت تبدیل شده و روی هر زمینه‌ی تیره‌ای محو می‌شود */
+.welcome-hero-visual{ overflow:visible; }
+.welcome-hero-visual img.wa-hero-img{
+  position:absolute; left:50%; top:50%; width:104.4%; height:auto; max-width:none;
+  translate:-50% -54.5%; pointer-events:none;
+}

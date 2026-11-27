@@ -1,0 +1,7 @@
+/* کلاس‌یاب: محل برگزاری، هر بخش در یک خط */
+.cf-location.cf-loc-stack{ flex-direction:column; align-items:flex-start; gap:5px; }
+.cf-loc-head{ display:flex; align-items:center; gap:6px; }
+.cf-loc-lines{ display:flex; flex-direction:column; gap:2px; line-height:1.75; }
+.cf-loc-line{ display:flex; flex-wrap:wrap; align-items:baseline; column-gap:7px; row-gap:1px; }
+.cf-loc-sep{ color:var(--muted-2); font-weight:800; }
+.cf-loc-k{ font-size:11px; font-weight:800; color:var(--muted); }

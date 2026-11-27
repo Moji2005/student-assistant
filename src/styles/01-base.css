@@ -1,0 +1,14 @@
+@font-face {
+  font-family: 'Peyda';
+  src: url(/media/asset-77879b841e53.ttf) format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Peyda';
+  src: url(/media/asset-34a94a646fb1.ttf) format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}

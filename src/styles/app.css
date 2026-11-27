@@ -1,0 +1,20 @@
+.welcome-screen .welcome-reveal{opacity:1;transform:none}
+#appRoot [hidden]{display:none!important}
+button.group-head,button.chart-table-head,button.chart-rules-head,button.chart-term-head,button.suggest-card-head{border:0;width:100%;text-align:start;font:inherit;color:inherit;background:transparent;cursor:pointer}
+.student-dialog{padding:0;background:transparent;border:0;color:var(--ink);max-width:min(94vw,640px);max-height:88dvh;overflow:auto}
+.student-dialog::backdrop{background:#10182aa6;backdrop-filter:blur(4px)}
+.student-dialog .confirm-card{transform:none;opacity:1;max-width:100%;width:min(440px,88vw)}
+.student-dialog .confirm-btn{margin:8px 3px}
+.student-toast{position:fixed;z-index:9999;bottom:85px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface,#fff);padding:10px 20px;border-radius:20px;text-align:center;max-width:90vw;pointer-events:none}
+button.copyable{cursor:copy;font-family:inherit}
+.chart-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.chart-tools input{flex:1;min-width:150px}
+.eval-star{font-size:23px}
+.passed-chip{position:relative}
+.passed-chip input[type="checkbox"]{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.passed-chip:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.passed-chip:not(.checked) .dot{color:transparent}
+.auto-stage.open{max-height:none;overflow:visible}
+.group.open .group-body,.chart-table-card.open .chart-table-body,.chart-term-card.open .chart-term-body,.chart-rules-group.open .chart-rules-body{max-height:none}
+a[href="#"][aria-disabled="true"]{opacity:.5;pointer-events:none}
+

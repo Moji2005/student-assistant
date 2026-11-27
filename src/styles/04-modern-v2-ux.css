@@ -1,0 +1,146 @@
+/* ===== V2: compact course discovery + richer motion ===== */
+#view-suggest .suggest-list,
+#view-suggest .suggestions-list,
+#view-suggest .suggest-grid,
+#view-suggest .courses-grid {
+  max-height: min(62vh, 680px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 4px 8px 12px 2px;
+}
+#view-suggest .suggest-list::-webkit-scrollbar,
+#view-suggest .suggestions-list::-webkit-scrollbar,
+#view-suggest .suggest-grid::-webkit-scrollbar,
+#view-suggest .courses-grid::-webkit-scrollbar { width: 7px; }
+#view-suggest .suggest-list::-webkit-scrollbar-thumb,
+#view-suggest .suggestions-list::-webkit-scrollbar-thumb,
+#view-suggest .suggest-grid::-webkit-scrollbar-thumb,
+#view-suggest .courses-grid::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb,var(--accent) 32%,var(--border));
+  border-radius: 999px;
+}
+#view-suggest .suggest-card {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:12px;
+  align-items:center;
+  margin-bottom:8px!important;
+  padding:12px 14px!important;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .28s cubic-bezier(.22,1,.36,1), border-color .28s cubic-bezier(.22,1,.36,1);
+}
+#view-suggest .suggest-card:hover {
+  transform:translateY(-3px) scale(1.005);
+  box-shadow:var(--shadow-lg)!important;
+  border-color:color-mix(in srgb,var(--accent) 30%,var(--border))!important;
+}
+#view-suggest .suggest-card .actions,
+#view-suggest .suggest-card .suggest-actions {
+  margin:0!important;
+  display:flex;align-items:center;justify-content:flex-end;gap:7px;
+}
+#view-suggest .suggest-card h3,
+#view-suggest .suggest-card .name {
+  margin-bottom:4px!important;
+  font-size:13px!important;
+}
+#view-suggest .suggest-card p,
+#view-suggest .suggest-card .meta,
+#view-suggest .suggest-card .reason {
+  font-size:11px!important;
+  line-height:1.65!important;
+}
+#view-suggest .suggest-card button {
+  min-width:82px;
+  border-radius:12px!important;
+  transition:transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s cubic-bezier(.22,1,.36,1);
+}
+#view-suggest .suggest-card button:hover { transform:translateY(-2px); }
+#view-suggest .suggest-card button:active { transform:translateY(0) scale(.97); }
+
+/* If the suggestion page uses a generic list container, make it compact too. */
+#view-suggest > .container > .suggest-list,
+#view-suggest > .container > .suggestions-list {
+  max-height:min(62vh,680px);overflow-y:auto;
+}
+
+/* Motion language across the app */
+.result-card,.suggest-card,.planner-summary,.search-box,.optimizer-panel,.optimizer-hero,.optimizer-result {
+  animation:cardIn .48s cubic-bezier(.2,.75,.25,1) both;
+}
+.result-card:nth-child(2),.suggest-card:nth-child(2),.optimizer-result:nth-child(2){animation-delay:.035s}
+.result-card:nth-child(3),.suggest-card:nth-child(3),.optimizer-result:nth-child(3){animation-delay:.07s}
+.result-card:nth-child(4),.suggest-card:nth-child(4),.optimizer-result:nth-child(4){animation-delay:.105s}
+@keyframes cardIn {
+  from{opacity:0;transform:translateY(12px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+.optimizer-hero {
+  animation:heroIn .65s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes heroIn {
+  from{opacity:0;transform:translateY(16px) scale(.98);filter:blur(3px)}
+  to{opacity:1;transform:none;filter:none}
+}
+.optimizer-kicker { animation:pillPop .55s .12s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes pillPop {
+  from{opacity:0;transform:scale(.75)}
+  to{opacity:1;transform:scale(1)}
+}
+.optimizer-step { transition:transform .25s cubic-bezier(.22,1,.36,1), background .25s cubic-bezier(.22,1,.36,1); }
+.optimizer-step:hover { transform:translateY(-2px); background:var(--accent-soft); }
+
+/* Ambient shine on primary CTAs */
+.optimizer-btn {
+  position:relative;overflow:hidden;
+}
+.optimizer-btn:before {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.25) 48%,transparent 70%);
+  transform:translateX(-120%);
+  animation:shine 3.8s ease-in-out infinite;
+}
+@keyframes shine {
+  0%,55%{transform:translateX(-120%)}
+  78%,100%{transform:translateX(120%)}
+}
+
+/* Better scroll affordance */
+#view-suggest .suggest-list:after,
+#view-suggest .suggestions-list:after,
+#view-suggest .suggest-grid:after,
+#view-suggest .courses-grid:after {
+  content:"";
+  position:sticky;bottom:0;display:block;height:18px;
+  margin-top:-18px;pointer-events:none;
+  background:linear-gradient(transparent,var(--bg));
+}
+
+/* Mobile: turn each suggestion into a compact two-row card */
+@media(max-width:640px){
+  #view-suggest .suggest-card {
+    grid-template-columns:1fr;
+    gap:8px;
+    padding:11px 12px!important;
+  }
+  #view-suggest .suggest-card .actions,
+  #view-suggest .suggest-card .suggest-actions { justify-content:stretch; }
+  #view-suggest .suggest-card button { flex:1; }
+  #view-suggest .suggest-list,
+  #view-suggest .suggestions-list,
+  #view-suggest .suggest-grid,
+  #view-suggest .courses-grid {
+    max-height:64vh;
+    padding-right:4px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}

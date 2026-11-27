@@ -1,0 +1,20 @@
+import {useDeferredValue,useMemo,useState} from 'react';
+import SearchView from '../layout/SearchView.jsx';
+import {DAYS,keyOf} from '../domain/formats.js';
+import {Chips,Copy,Accordion,modes,panel} from './shared.jsx';
+
+export function Offer({course,plan,toggle,chart,notify}){
+ const req=chart.requirements.get(keyOf(course.name));
+ return <article className="offer-card"><div className="offer-top"><strong className="teacher-name">{course.teacher||'استاد تعیین‌نشده'}{course.teacherInferred&&<sup title="استنتاج از کد ارائه">٭</sup>}</strong><div className="badge-row">{course.code&&<Copy className="code-badge" value={course.code} notify={notify}/>}<Copy value={course.offerCode} notify={notify}/></div></div>
+ <div className="offer-rows">{course.schedule?.length?course.schedule.map((slot,index)=><div className="offer-row" key={index}>◷ <span className="day-chip">{slot.day}</span><bdi className="time-mono">{slot.start} – {slot.end}</bdi></div>):<div className="offer-row">زمان‌بندی نامشخص</div>}
+ {course.exam?.date&&<div className="offer-row"><span className="exam-badge">امتحان: <bdi>{course.exam.date} | {course.exam.start} – {course.exam.end}</bdi></span></div>}
+ {course.capacity&&<div className="offer-row">♧ ظرفیت {course.capacity}</div>}{course.location&&<div className="offer-row">⌖ {course.location}{course.locationInferred?' ٭':''}</div>}</div>{req&&<Chips row={req}/>}
+ <button className={'add-btn'+(plan[course.offerCode]?' added':'')} disabled={!course.offerCode} aria-pressed={!!plan[course.offerCode]} onClick={()=>toggle(course)}>{plan[course.offerCode]?'✓ در برنامه شخصی شما':'+ افزودن به برنامه شخصی'}</button></article>
+}
+function Group({group,auto,...props}){const [more,setMore]=useState(false);return <Accordion initial={auto} title={group.name} sub={group.offers.length+' ارائه · '+new Set(group.offers.map(row=>row.teacher).filter(Boolean)).size+' استاد'}>{(more?group.offers:group.offers.slice(0,6)).map(row=><Offer key={row.id} course={row} {...props}/>)}{!more&&group.offers.length>6&&<button className="show-more-btn" onClick={()=>setMore(true)}>نمایش {group.offers.length-6} ارائه دیگر</button>}</Accordion>}
+export default function Enrollment({catalog,...props}){
+ const [mode,setMode]=useState('normal'),[query,setQuery]=useState(''),[day,setDay]=useState(DAYS[0]);const term=keyOf(useDeferredValue(query));
+ const groups=useMemo(()=>catalog.groups.flatMap(group=>{if(!term||keyOf(group.name).includes(term))return [group];const offers=group.offers.filter(row=>[row.code,row.offerCode,row.teacher].some(value=>keyOf(value).includes(term)));return offers.length?[{...group,offers}]:[]}),[catalog,term]);
+ const entries=useMemo(()=>mode==='byday'?catalog.courses.flatMap(row=>(row.schedule||[]).filter(slot=>slot.day===day).map(slot=>({row,slot}))).sort((a,b)=>a.slot.start.localeCompare(b.slot.start)):[],[catalog,mode,day]);
+ return <SearchView action={modes(mode,setMode,'searchmode')} bind={{'view-search':panel(true,'view'),searchPanelNormal:panel(mode==='normal'),searchPanelByDay:panel(mode==='byday'),searchInput:{value:query,onChange:event=>setQuery(event.target.value),'aria-label':'جستجوی درس'},clearSearch:{style:{display:query?'':'none'},onClick:()=>setQuery('')}}} content={{totalCount:catalog.courses.length+' ارائه فعال · '+catalog.groups.length+' درس',resultMeta:groups.length+(term?' درس یافت شد':' درس در مجموع'),searchResults:groups.length?groups.map(group=><Group key={group.name+':'+term} group={group} auto={!!term&&group.offers.length<=3} {...props}/>):<div className="empty-state">درسی با این مشخصات یافت نشد.</div>,dayPills:DAYS.map(value=><button key={value} className={'day-pill'+(value===day?' active':'')} onClick={()=>setDay(value)}>{value}</button>),weeklyResults:entries.length?entries.map(({row,slot},index)=><div className="class-card" key={index}><div className="class-time-col"><div className="t1">{slot.start}</div><div className="t2">{slot.end}</div></div><div className="class-info"><h4>{row.name}</h4><Offer course={row} {...props}/></div></div>):<div className="empty-hint">کلاسی در این روز ثبت نشده است.</div>}}/>
+}

@@ -1,0 +1,12 @@
+/* لوگوی ربات در صفحهٔ انتخاب دانشگاه/رشته: روی کاشی تیره تا در پوستهٔ روشن هم دیده شود */
+.gate-card .gate-logo{
+  width:72px; height:72px; padding:7px; border-radius:22px; object-fit:contain;
+  background:radial-gradient(circle at 50% 28%, #17294b 0%, #0b1220 78%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.14), 0 12px 30px -12px rgba(46,230,208,.55);
+  margin-bottom:14px; -webkit-user-drag:none; user-select:none;
+}
+/* هر جمله در خط خودش */
+.gate-title .gate-line, .gate-sub .gate-line{ display:block; }
+.gate-title{ line-height:1.5; }
+.gate-title .gate-line-2{ font-size:.8em; font-weight:800; color:var(--accent); margin-top:1px; }
+.gate-sub .gate-line + .gate-line{ margin-top:1px; }
