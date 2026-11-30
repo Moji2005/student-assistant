@@ -6,6 +6,6 @@ export default function EvaluationView(props) {
     </div>
     <div className="search-meta"><span id="evalMeta" {...props.bind?.["evalMeta"]}>{props.content?.["evalMeta"] ?? <></>}</span><button className="clear-btn" id="evalClear" style={{"display": "none"}} {...props.bind?.["evalClear"]}>{props.content?.["evalClear"] ?? <>پاک‌کردن جستجو</>}</button></div>
     <div id="evalList" {...props.bind?.["evalList"]}>{props.content?.["evalList"] ?? <></>}</div>
-    <p className="eval-note">فهرست اساتید از ارائه‌های همین واحد ساخته شده است. امتیازی که می‌دهید فقط روی همین دستگاه ذخیره می‌شود.</p>
+    <p className="eval-note">فهرست اساتید از ارائه‌های همین واحد ساخته شده است. نظر و امتیاز شما فقط در مرورگر همین دستگاه ذخیره می‌شود و برای دیگران ارسال نمی‌شود.</p>
   </section></>;
 }

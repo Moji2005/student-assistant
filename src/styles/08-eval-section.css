@@ -10,3 +10,26 @@
 .eval-star.on{ color:#f5b301; } .eval-star.on svg{ fill:currentColor; }
 .eval-star:active{ transform:scale(.85); }
 .eval-note{ font-size:11.5px; color:var(--muted-2); margin:6px 4px 0; line-height:1.9; }
+.eval-review,.eval-form{border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:12px}
+.eval-review h4,.eval-form h4{margin:0 0 10px}
+.eval-details{margin:0;display:grid;gap:8px}
+.eval-details div{display:grid;grid-template-columns:minmax(110px, 160px) 1fr;gap:8px}
+.eval-details dt{font-weight:700;color:var(--muted)}
+.eval-details dd{margin:0;white-space:pre-wrap;line-height:1.8}
+.eval-form p{font-size:12px;color:var(--muted);line-height:1.8}
+.eval-score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.eval-score{padding:12px;border:1px solid var(--border);border-radius:var(--radius-sm)}
+.eval-score-heading{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}
+.eval-score-value{color:var(--muted);font-size:12px;font-weight:400}
+.eval-score-controls{display:flex;align-items:center;gap:4px;margin-top:8px}
+.eval-score-stars{display:flex;direction:ltr;flex:1;justify-content:space-between}
+.eval-score-star{border:0;background:none;color:var(--muted-2);padding:2px;cursor:pointer;font-size:clamp(18px,5vw,23px);line-height:1;transition:color .2s,transform .15s}
+.eval-score-star.is-selected{color:#f5b301}.eval-score-star:active{transform:scale(.85)}
+.eval-score-clear{border:1px solid var(--border);border-radius:6px;background:none;color:var(--muted);cursor:pointer;padding:2px 6px;font:inherit;line-height:1.3}
+.eval-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.eval-fields label{display:grid;min-width:0;gap:5px;font-size:13px;font-weight:700}
+.eval-fields textarea{box-sizing:border-box;width:100%;min-width:0;min-height:88px;padding:8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:inherit;font:inherit}
+.eval-fields textarea{resize:vertical;font-weight:400}
+.eval-form-details{margin:14px 0}.eval-form-details summary{cursor:pointer;font-weight:700;margin-bottom:10px}
+.eval-save{border:0;border-radius:var(--radius-sm);padding:9px 16px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+@media(max-width:400px){.eval-review,.eval-form{padding:10px}.eval-details div{grid-template-columns:1fr;gap:2px}.eval-score{padding:8px}.eval-score-star{font-size:18px;padding:1px}}
